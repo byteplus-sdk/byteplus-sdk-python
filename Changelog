@@ -181,3 +181,6 @@
 
 2026-11-26 Bumped to version v1.0.61
 - update vod service
+
+2026-12-01 Bumped to version v1.0.62
+- Maintenance release: SDK build and release improvements.
