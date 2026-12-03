@@ -16,7 +16,7 @@ _sym_db = _symbol_database.Default()
 from byteplus_sdk.vod.models.business import vod_common_pb2 as byteplus_dot_vod_dot_business_dot_vod__common__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n&byteplus/vod/business/vod_upload.proto\x12\x1c\x42yteplus.Vod.Models.Business\x1a&byteplus/vod/business/vod_common.proto\"\xf0\x02\n\x12VodUrlUploadURLSet\x12\x11\n\tSourceUrl\x18\x01 \x01(\t\x12\x14\n\x0c\x43\x61llbackArgs\x18\x02 \x01(\t\x12\x0b\n\x03Md5\x18\x03 \x01(\t\x12\x12\n\nTemplateId\x18\x04 \x01(\t\x12\r\n\x05Title\x18\x05 \x01(\t\x12\x13\n\x0b\x44\x65scription\x18\x06 \x01(\t\x12\x0c\n\x04Tags\x18\x07 \x01(\t\x12\x10\n\x08\x43\x61tegory\x18\x08 \x01(\t\x12\x10\n\x08\x46ileName\x18\t \x01(\t\x12\x18\n\x10\x43lassificationId\x18\n \x01(\x03\x12\x14\n\x0cStorageClass\x18\x0b \x01(\x05\x12\x15\n\rFileExtension\x18\x0c \x01(\t\x12\x1e\n\x16UrlEncryptionAlgorithm\x18\r \x01(\t\x12\x19\n\x11\x45nableLowPriority\x18\x0e \x01(\x08\x12\x10\n\x08\x46ileType\x18\x0f \x01(\t\x12\x12\n\nRecordType\x18\x10 \x01(\x05\x12\x12\n\nAIGCSource\x18\x15 \x01(\t\"K\n\x12VodUrlResponseData\x12\x35\n\x04\x44\x61ta\x18\x01 \x03(\x0b\x32\'.Byteplus.Vod.Models.Business.ValuePair\"-\n\tValuePair\x12\r\n\x05JobId\x18\x01 \x01(\t\x12\x11\n\tSourceUrl\x18\x02 \x01(\t\"P\n\x0cVodQueryData\x12@\n\x04\x44\x61ta\x18\x01 \x01(\x0b\x32\x32.Byteplus.Vod.Models.Business.VodQueryUploadResult\"n\n\x14VodQueryUploadResult\x12>\n\rMediaInfoList\x18\x01 \x03(\x0b\x32\'.Byteplus.Vod.Models.Business.VodURLSet\x12\x16\n\x0eNotExistJobIds\x18\x02 \x03(\t\"\\\n\rVodCommitData\x12K\n\x04\x44\x61ta\x18\x01 \x01(\x0b\x32=.Byteplus.Vod.Models.Business.VodCommitUploadInfoResponseData\"\xa5\x01\n\x1fVodCommitUploadInfoResponseData\x12\x0b\n\x03Vid\x18\x01 \x01(\t\x12?\n\nSourceInfo\x18\x02 \x01(\x0b\x32+.Byteplus.Vod.Models.Business.VodSourceInfo\x12\x11\n\tPosterUri\x18\x03 \x01(\t\x12\x14\n\x0c\x43\x61llbackArgs\x18\x04 \x01(\t\x12\x0b\n\x03Mid\x18\x05 \x01(\t\"\xd9\x01\n\tVodURLSet\x12\x11\n\tRequestId\x18\x01 \x01(\t\x12\r\n\x05JobId\x18\x02 \x01(\t\x12\x11\n\tSourceUrl\x18\x03 \x01(\t\x12\r\n\x05State\x18\x04 \x01(\t\x12\x0b\n\x03Vid\x18\x05 \x01(\t\x12\x11\n\tSpaceName\x18\x06 \x01(\t\x12\x11\n\tAccountId\x18\x07 \x01(\t\x12?\n\nSourceInfo\x18\x08 \x01(\x0b\x32+.Byteplus.Vod.Models.Business.VodSourceInfo\x12\x14\n\x0c\x43\x61llbackArgs\x18\t \x01(\t\"^\n\x18VodApplyUploadInfoResult\x12\x42\n\x04\x44\x61ta\x18\x01 \x01(\x0b\x32\x34.Byteplus.Vod.Models.Business.VodApplyUploadInfoData\"_\n\x16VodApplyUploadInfoData\x12\x45\n\rUploadAddress\x18\x01 \x01(\x0b\x32..Byteplus.Vod.Models.Business.VodUploadAddress\"\xbe\x01\n\x10VodUploadAddress\x12>\n\nStoreInfos\x18\x01 \x03(\x0b\x32*.Byteplus.Vod.Models.Business.VodStoreInfo\x12\x13\n\x0bUploadHosts\x18\x02 \x03(\t\x12\x41\n\x0cUploadHeader\x18\x03 \x03(\x0b\x32+.Byteplus.Vod.Models.Business.VodHeaderPair\x12\x12\n\nSessionKey\x18\x04 \x01(\t\".\n\x0cVodStoreInfo\x12\x10\n\x08StoreUri\x18\x01 \x01(\t\x12\x0c\n\x04\x41uth\x18\x02 \x01(\t\"+\n\rVodHeaderPair\x12\x0b\n\x03Key\x18\x01 \x01(\t\x12\r\n\x05Value\x18\x02 \x01(\t\"`\n\x19VodCommitUploadInfoResult\x12\x43\n\x04\x44\x61ta\x18\x01 \x01(\x0b\x32\x35.Byteplus.Vod.Models.Business.VodCommitUploadInfoData\"\x87\x01\n\x17VodCommitUploadInfoData\x12\x0b\n\x03Vid\x18\x01 \x01(\t\x12\x11\n\tPosterUri\x18\x02 \x01(\t\x12?\n\nSourceInfo\x18\x03 \x01(\x0b\x32+.Byteplus.Vod.Models.Business.VodSourceInfo\x12\x0b\n\x03Mid\x18\x04 \x01(\t\"\xdd\x02\n\x16VodUploadFunctionInput\x12\x14\n\x0cSnapshotTime\x18\x01 \x01(\x01\x12\r\n\x05Title\x18\x02 \x01(\t\x12\x0c\n\x04Tags\x18\x03 \x01(\t\x12\x13\n\x0b\x44\x65scription\x18\x04 \x01(\t\x12\x10\n\x08\x43\x61tegory\x18\x05 \x01(\t\x12\x12\n\nRecordType\x18\x06 \x01(\x05\x12\x0e\n\x06\x46ormat\x18\x07 \x01(\t\x12\x18\n\x10\x43lassificationId\x18\x08 \x01(\x05\x12\x12\n\nTemplateId\x18\t \x01(\t\x12\x0b\n\x03Vid\x18\n \x01(\t\x12\x0b\n\x03\x46id\x18\x0b \x01(\t\x12\x10\n\x08Language\x18\x0c \x01(\t\x12\x10\n\x08StoreUri\x18\r \x01(\t\x12\x0e\n\x06Source\x18\x0e \x01(\t\x12\x0b\n\x03Tag\x18\x0f \x01(\t\x12\x13\n\x0b\x41utoPublish\x18\x10 \x01(\x08\x12\x12\n\nActionType\x18\x11 \x01(\t\x12\x13\n\x0bTemplateIds\x18\x63 \x03(\t\"f\n\x11VodUploadFunction\x12\x0c\n\x04Name\x18\x01 \x01(\t\x12\x43\n\x05Input\x18\x02 \x01(\x0b\x32\x34.Byteplus.Vod.Models.Business.VodUploadFunctionInput\"\xc6\x01\n\x15\x43ommitUploadInfoParam\x12\x11\n\tSpaceName\x18\x01 \x01(\t\x12\x14\n\x0c\x43\x61llbackArgs\x18\x02 \x01(\t\x12\x12\n\nSessionKey\x18\x03 \x01(\t\x12\x42\n\tFunctions\x18\x04 \x03(\x0b\x32/.Byteplus.Vod.Models.Business.VodUploadFunction\x12\x13\n\x0bGetMetaMode\x18\x05 \x01(\t\x12\x17\n\x0fVodUploadSource\x18\x06 \x01(\t\"\x95\x01\n\x15\x43ommitRequestBodyJson\x12\x11\n\tSpaceName\x18\x01 \x01(\t\x12\x12\n\nSessionKey\x18\x02 \x01(\t\x12\x14\n\x0c\x43\x61llbackArgs\x18\x03 \x01(\t\x12\x11\n\tFunctions\x18\x04 \x01(\t\x12\x13\n\x0bGetMetaMode\x18\x05 \x01(\t\x12\x17\n\x0fVodUploadSource\x18\x06 \x01(\t\"\x86\x02\n\x14\x41pplyUploadInfoParam\x12\x11\n\tSpaceName\x18\x01 \x01(\t\x12\x10\n\x08\x46ileType\x18\x02 \x01(\t\x12\x12\n\nSessionKey\x18\x03 \x01(\t\x12\x10\n\x08\x46ileSize\x18\x04 \x01(\x01\x12\x11\n\tMediaType\x18\x05 \x01(\t\x12\x0f\n\x07TosKeys\x18\x06 \x01(\t\x12\x15\n\rFileExtension\x18\x07 \x01(\t\x12\x12\n\nFilePrefix\x18\x08 \x01(\t\x12\x17\n\x0f\x46lushUploadMode\x18\t \x01(\x05\x12\x0b\n\x03Md5\x18\n \x01(\t\x12\x14\n\x0cStorageClass\x18\x0b \x01(\x05\x12\x18\n\x10UploadHostPrefer\x18\x0c \x01(\t\"\x94\x01\n\x0e\x43ommitResponse\x12\x0b\n\x03Vid\x18\x01 \x01(\t\x12\x0b\n\x03Mid\x18\x02 \x01(\t\x12?\n\nSourceInfo\x18\x03 \x01(\x0b\x32+.Byteplus.Vod.Models.Business.VodSourceInfo\x12\x11\n\tPosterUri\x18\x04 \x01(\t\x12\x14\n\x0c\x43\x61llbackArgs\x18\x05 \x01(\t\">\n\x13VodUploadOptionInfo\x12\x12\n\nTemplateId\x18\x01 \x01(\t\x12\x13\n\x0bTemplateIds\x18\x63 \x03(\t\"\x94\x02\n\x15VodUploadCallbackData\x12\x0c\n\x04\x43ode\x18\x01 \x01(\t\x12\x0f\n\x07Message\x18\x02 \x01(\t\x12\x14\n\x0c\x43\x61llbackArgs\x18\x03 \x01(\t\x12\x0b\n\x03Vid\x18\x04 \x01(\t\x12\x0b\n\x03Mid\x18\x05 \x01(\t\x12\x11\n\tSpaceName\x18\x06 \x01(\t\x12?\n\nSourceInfo\x18\x07 \x01(\x0b\x32+.Byteplus.Vod.Models.Business.VodSourceInfo\x12\x11\n\tPosterUri\x18\x08 \x01(\t\x12\x45\n\nOptionInfo\x18\t \x01(\x0b\x32\x31.Byteplus.Vod.Models.Business.VodUploadOptionInfo\"\x9f\x01\n\x10\x43\x61llbackResponse\x12\x11\n\tRequestId\x18\x01 \x01(\t\x12\x0f\n\x07Version\x18\x02 \x01(\t\x12\x11\n\tEventTime\x18\x03 \x01(\t\x12\x11\n\tEventType\x18\x04 \x01(\t\x12\x41\n\x04\x44\x61ta\x18\x05 \x01(\x0b\x32\x33.Byteplus.Vod.Models.Business.VodUploadCallbackData\"+\n\tStoreInfo\x12\x10\n\x08StoreUri\x18\x01 \x01(\t\x12\x0c\n\x04\x41uth\x18\x02 \x01(\t\"(\n\nHeaderPair\x12\x0b\n\x03Key\x18\x01 \x01(\t\x12\r\n\x05Value\x18\x02 \x01(\t\"\xb5\x01\n\rUploadAddress\x12;\n\nStoreInfos\x18\x01 \x03(\x0b\x32\'.Byteplus.Vod.Models.Business.StoreInfo\x12\x13\n\x0bUploadHosts\x18\x02 \x03(\t\x12>\n\x0cUploadHeader\x18\x03 \x03(\x0b\x32(.Byteplus.Vod.Models.Business.HeaderPair\x12\x12\n\nSessionKey\x18\x04 \x01(\t\"\xac\x01\n\x11\x46lushUploadResult\x12\x13\n\x0b\x46lushUpload\x18\x01 \x01(\x08\x12\x0b\n\x03Vid\x18\x02 \x01(\t\x12\x0b\n\x03Mid\x18\x03 \x01(\t\x12?\n\nSourceInfo\x18\x04 \x01(\x0b\x32+.Byteplus.Vod.Models.Business.VodSourceInfo\x12\x11\n\tPosterUri\x18\x05 \x01(\t\x12\x14\n\x0c\x43\x61llbackArgs\x18\x06 \x01(\t\"\xb1\x01\n\rApplyResponse\x12\x42\n\rUploadAddress\x18\x01 \x01(\x0b\x32+.Byteplus.Vod.Models.Business.UploadAddress\x12J\n\x11\x46lushUploadResult\x18\x02 \x01(\x0b\x32/.Byteplus.Vod.Models.Business.FlushUploadResult\x12\x10\n\x08SDKParam\x18\x03 \x01(\t\"3\n\x1aVodParseUploadManifestData\x12\x15\n\rMediaSegments\x18\x01 \x03(\t\"f\n\x1cVodParseUploadManifestResult\x12\x46\n\x04\x44\x61ta\x18\x01 \x01(\x0b\x32\x38.Byteplus.Vod.Models.Business.VodParseUploadManifestData*:\n\x10StorageClassType\x12\x0b\n\x07\x44\x65\x66\x61ult\x10\x00\x12\x0c\n\x08Standard\x10\x01\x12\x0b\n\x07\x41rchive\x10\x02\x42\xd9\x01\n\'com.byteplus.service.vod.model.businessB\tVodUploadP\x01ZGgithub.com/byteplus-sdk/byteplus-sdk-golang/service/vod/models/business\xa0\x01\x01\xd8\x01\x01\xc2\x02\x00\xca\x02$Byteplus\\Service\\Vod\\Models\\Business\xe2\x02\'Byteplus\\Service\\Vod\\Models\\GPBMetadatab\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n&byteplus/vod/business/vod_upload.proto\x12\x1c\x42yteplus.Vod.Models.Business\x1a&byteplus/vod/business/vod_common.proto\"\xf0\x02\n\x12VodUrlUploadURLSet\x12\x11\n\tSourceUrl\x18\x01 \x01(\t\x12\x14\n\x0c\x43\x61llbackArgs\x18\x02 \x01(\t\x12\x0b\n\x03Md5\x18\x03 \x01(\t\x12\x12\n\nTemplateId\x18\x04 \x01(\t\x12\r\n\x05Title\x18\x05 \x01(\t\x12\x13\n\x0b\x44\x65scription\x18\x06 \x01(\t\x12\x0c\n\x04Tags\x18\x07 \x01(\t\x12\x10\n\x08\x43\x61tegory\x18\x08 \x01(\t\x12\x10\n\x08\x46ileName\x18\t \x01(\t\x12\x18\n\x10\x43lassificationId\x18\n \x01(\x03\x12\x14\n\x0cStorageClass\x18\x0b \x01(\x05\x12\x15\n\rFileExtension\x18\x0c \x01(\t\x12\x1e\n\x16UrlEncryptionAlgorithm\x18\r \x01(\t\x12\x19\n\x11\x45nableLowPriority\x18\x0e \x01(\x08\x12\x10\n\x08\x46ileType\x18\x0f \x01(\t\x12\x12\n\nRecordType\x18\x10 \x01(\x05\x12\x12\n\nAIGCSource\x18\x15 \x01(\t\"K\n\x12VodUrlResponseData\x12\x35\n\x04\x44\x61ta\x18\x01 \x03(\x0b\x32\'.Byteplus.Vod.Models.Business.ValuePair\"-\n\tValuePair\x12\r\n\x05JobId\x18\x01 \x01(\t\x12\x11\n\tSourceUrl\x18\x02 \x01(\t\"P\n\x0cVodQueryData\x12@\n\x04\x44\x61ta\x18\x01 \x01(\x0b\x32\x32.Byteplus.Vod.Models.Business.VodQueryUploadResult\"n\n\x14VodQueryUploadResult\x12>\n\rMediaInfoList\x18\x01 \x03(\x0b\x32\'.Byteplus.Vod.Models.Business.VodURLSet\x12\x16\n\x0eNotExistJobIds\x18\x02 \x03(\t\"\\\n\rVodCommitData\x12K\n\x04\x44\x61ta\x18\x01 \x01(\x0b\x32=.Byteplus.Vod.Models.Business.VodCommitUploadInfoResponseData\"\xb2\x01\n\x1fVodCommitUploadInfoResponseData\x12\x0b\n\x03Vid\x18\x01 \x01(\t\x12?\n\nSourceInfo\x18\x02 \x01(\x0b\x32+.Byteplus.Vod.Models.Business.VodSourceInfo\x12\x11\n\tPosterUri\x18\x03 \x01(\t\x12\x14\n\x0c\x43\x61llbackArgs\x18\x04 \x01(\t\x12\x0b\n\x03Mid\x18\x05 \x01(\t\x12\x0b\n\x03Pid\x18\x06 \x01(\t\"\xd9\x01\n\tVodURLSet\x12\x11\n\tRequestId\x18\x01 \x01(\t\x12\r\n\x05JobId\x18\x02 \x01(\t\x12\x11\n\tSourceUrl\x18\x03 \x01(\t\x12\r\n\x05State\x18\x04 \x01(\t\x12\x0b\n\x03Vid\x18\x05 \x01(\t\x12\x11\n\tSpaceName\x18\x06 \x01(\t\x12\x11\n\tAccountId\x18\x07 \x01(\t\x12?\n\nSourceInfo\x18\x08 \x01(\x0b\x32+.Byteplus.Vod.Models.Business.VodSourceInfo\x12\x14\n\x0c\x43\x61llbackArgs\x18\t \x01(\t\"^\n\x18VodApplyUploadInfoResult\x12\x42\n\x04\x44\x61ta\x18\x01 \x01(\x0b\x32\x34.Byteplus.Vod.Models.Business.VodApplyUploadInfoData\"\xaf\x01\n\x16VodApplyUploadInfoData\x12\x45\n\rUploadAddress\x18\x01 \x01(\x0b\x32..Byteplus.Vod.Models.Business.VodUploadAddress\x12N\n\x13VpcTosUploadAddress\x18\x03 \x01(\x0b\x32\x31.Byteplus.Vod.Models.Business.VpcTosUploadAddress\"\xbe\x01\n\x10VodUploadAddress\x12>\n\nStoreInfos\x18\x01 \x03(\x0b\x32*.Byteplus.Vod.Models.Business.VodStoreInfo\x12\x13\n\x0bUploadHosts\x18\x02 \x03(\t\x12\x41\n\x0cUploadHeader\x18\x03 \x03(\x0b\x32+.Byteplus.Vod.Models.Business.VodHeaderPair\x12\x12\n\nSessionKey\x18\x04 \x01(\t\".\n\x0cVodStoreInfo\x12\x10\n\x08StoreUri\x18\x01 \x01(\t\x12\x0c\n\x04\x41uth\x18\x02 \x01(\t\"+\n\rVodHeaderPair\x12\x0b\n\x03Key\x18\x01 \x01(\t\x12\r\n\x05Value\x18\x02 \x01(\t\"`\n\x19VodCommitUploadInfoResult\x12\x43\n\x04\x44\x61ta\x18\x01 \x01(\x0b\x32\x35.Byteplus.Vod.Models.Business.VodCommitUploadInfoData\"\x94\x01\n\x17VodCommitUploadInfoData\x12\x0b\n\x03Vid\x18\x01 \x01(\t\x12\x11\n\tPosterUri\x18\x02 \x01(\t\x12?\n\nSourceInfo\x18\x03 \x01(\x0b\x32+.Byteplus.Vod.Models.Business.VodSourceInfo\x12\x0b\n\x03Mid\x18\x04 \x01(\t\x12\x0b\n\x03Pid\x18\x05 \x01(\t\"\xdd\x02\n\x16VodUploadFunctionInput\x12\x14\n\x0cSnapshotTime\x18\x01 \x01(\x01\x12\r\n\x05Title\x18\x02 \x01(\t\x12\x0c\n\x04Tags\x18\x03 \x01(\t\x12\x13\n\x0b\x44\x65scription\x18\x04 \x01(\t\x12\x10\n\x08\x43\x61tegory\x18\x05 \x01(\t\x12\x12\n\nRecordType\x18\x06 \x01(\x05\x12\x0e\n\x06\x46ormat\x18\x07 \x01(\t\x12\x18\n\x10\x43lassificationId\x18\x08 \x01(\x05\x12\x12\n\nTemplateId\x18\t \x01(\t\x12\x0b\n\x03Vid\x18\n \x01(\t\x12\x0b\n\x03\x46id\x18\x0b \x01(\t\x12\x10\n\x08Language\x18\x0c \x01(\t\x12\x10\n\x08StoreUri\x18\r \x01(\t\x12\x0e\n\x06Source\x18\x0e \x01(\t\x12\x0b\n\x03Tag\x18\x0f \x01(\t\x12\x13\n\x0b\x41utoPublish\x18\x10 \x01(\x08\x12\x12\n\nActionType\x18\x11 \x01(\t\x12\x13\n\x0bTemplateIds\x18\x63 \x03(\t\"f\n\x11VodUploadFunction\x12\x0c\n\x04Name\x18\x01 \x01(\t\x12\x43\n\x05Input\x18\x02 \x01(\x0b\x32\x34.Byteplus.Vod.Models.Business.VodUploadFunctionInput\"\xc6\x01\n\x15\x43ommitUploadInfoParam\x12\x11\n\tSpaceName\x18\x01 \x01(\t\x12\x14\n\x0c\x43\x61llbackArgs\x18\x02 \x01(\t\x12\x12\n\nSessionKey\x18\x03 \x01(\t\x12\x42\n\tFunctions\x18\x04 \x03(\x0b\x32/.Byteplus.Vod.Models.Business.VodUploadFunction\x12\x13\n\x0bGetMetaMode\x18\x05 \x01(\t\x12\x17\n\x0fVodUploadSource\x18\x06 \x01(\t\"\x95\x01\n\x15\x43ommitRequestBodyJson\x12\x11\n\tSpaceName\x18\x01 \x01(\t\x12\x12\n\nSessionKey\x18\x02 \x01(\t\x12\x14\n\x0c\x43\x61llbackArgs\x18\x03 \x01(\t\x12\x11\n\tFunctions\x18\x04 \x01(\t\x12\x13\n\x0bGetMetaMode\x18\x05 \x01(\t\x12\x17\n\x0fVodUploadSource\x18\x06 \x01(\t\"\xa1\x02\n\x14\x41pplyUploadInfoParam\x12\x11\n\tSpaceName\x18\x01 \x01(\t\x12\x10\n\x08\x46ileType\x18\x02 \x01(\t\x12\x12\n\nSessionKey\x18\x03 \x01(\t\x12\x10\n\x08\x46ileSize\x18\x04 \x01(\x01\x12\x11\n\tMediaType\x18\x05 \x01(\t\x12\x0f\n\x07TosKeys\x18\x06 \x01(\t\x12\x15\n\rFileExtension\x18\x07 \x01(\t\x12\x12\n\nFilePrefix\x18\x08 \x01(\t\x12\x17\n\x0f\x46lushUploadMode\x18\t \x01(\x05\x12\x0b\n\x03Md5\x18\n \x01(\t\x12\x14\n\x0cStorageClass\x18\x0b \x01(\x05\x12\x18\n\x10UploadHostPrefer\x18\x0c \x01(\t\x12\x19\n\x11\x43lientNetWorkMode\x18\r \x01(\t\"\xa1\x01\n\x0e\x43ommitResponse\x12\x0b\n\x03Vid\x18\x01 \x01(\t\x12\x0b\n\x03Mid\x18\x02 \x01(\t\x12?\n\nSourceInfo\x18\x03 \x01(\x0b\x32+.Byteplus.Vod.Models.Business.VodSourceInfo\x12\x11\n\tPosterUri\x18\x04 \x01(\t\x12\x14\n\x0c\x43\x61llbackArgs\x18\x05 \x01(\t\x12\x0b\n\x03Pid\x18\x06 \x01(\t\">\n\x13VodUploadOptionInfo\x12\x12\n\nTemplateId\x18\x01 \x01(\t\x12\x13\n\x0bTemplateIds\x18\x63 \x03(\t\"\x94\x02\n\x15VodUploadCallbackData\x12\x0c\n\x04\x43ode\x18\x01 \x01(\t\x12\x0f\n\x07Message\x18\x02 \x01(\t\x12\x14\n\x0c\x43\x61llbackArgs\x18\x03 \x01(\t\x12\x0b\n\x03Vid\x18\x04 \x01(\t\x12\x0b\n\x03Mid\x18\x05 \x01(\t\x12\x11\n\tSpaceName\x18\x06 \x01(\t\x12?\n\nSourceInfo\x18\x07 \x01(\x0b\x32+.Byteplus.Vod.Models.Business.VodSourceInfo\x12\x11\n\tPosterUri\x18\x08 \x01(\t\x12\x45\n\nOptionInfo\x18\t \x01(\x0b\x32\x31.Byteplus.Vod.Models.Business.VodUploadOptionInfo\"\x9f\x01\n\x10\x43\x61llbackResponse\x12\x11\n\tRequestId\x18\x01 \x01(\t\x12\x0f\n\x07Version\x18\x02 \x01(\t\x12\x11\n\tEventTime\x18\x03 \x01(\t\x12\x11\n\tEventType\x18\x04 \x01(\t\x12\x41\n\x04\x44\x61ta\x18\x05 \x01(\x0b\x32\x33.Byteplus.Vod.Models.Business.VodUploadCallbackData\"+\n\tStoreInfo\x12\x10\n\x08StoreUri\x18\x01 \x01(\t\x12\x0c\n\x04\x41uth\x18\x02 \x01(\t\"(\n\nHeaderPair\x12\x0b\n\x03Key\x18\x01 \x01(\t\x12\r\n\x05Value\x18\x02 \x01(\t\"\xb5\x01\n\rUploadAddress\x12;\n\nStoreInfos\x18\x01 \x03(\x0b\x32\'.Byteplus.Vod.Models.Business.StoreInfo\x12\x13\n\x0bUploadHosts\x18\x02 \x03(\t\x12>\n\x0cUploadHeader\x18\x03 \x03(\x0b\x32(.Byteplus.Vod.Models.Business.HeaderPair\x12\x12\n\nSessionKey\x18\x04 \x01(\t\"\xac\x01\n\x11\x46lushUploadResult\x12\x13\n\x0b\x46lushUpload\x18\x01 \x01(\x08\x12\x0b\n\x03Vid\x18\x02 \x01(\t\x12\x0b\n\x03Mid\x18\x03 \x01(\t\x12?\n\nSourceInfo\x18\x04 \x01(\x0b\x32+.Byteplus.Vod.Models.Business.VodSourceInfo\x12\x11\n\tPosterUri\x18\x05 \x01(\t\x12\x14\n\x0c\x43\x61llbackArgs\x18\x06 \x01(\t\"\x81\x02\n\rApplyResponse\x12\x42\n\rUploadAddress\x18\x01 \x01(\x0b\x32+.Byteplus.Vod.Models.Business.UploadAddress\x12J\n\x11\x46lushUploadResult\x18\x02 \x01(\x0b\x32/.Byteplus.Vod.Models.Business.FlushUploadResult\x12\x10\n\x08SDKParam\x18\x03 \x01(\t\x12N\n\x13VpcTosUploadAddress\x18\x04 \x01(\x0b\x32\x31.Byteplus.Vod.Models.Business.VpcTosUploadAddress\"3\n\x1aVodParseUploadManifestData\x12\x15\n\rMediaSegments\x18\x01 \x03(\t\"f\n\x1cVodParseUploadManifestResult\x12\x46\n\x04\x44\x61ta\x18\x01 \x01(\x0b\x32\x38.Byteplus.Vod.Models.Business.VodParseUploadManifestData\"\xad\x02\n\x13VpcTosUploadAddress\x12\x12\n\nUploadMode\x18\x01 \x01(\t\x12\x0e\n\x06PutUrl\x18\x02 \x01(\t\x12\x44\n\x0ePartUploadInfo\x18\x03 \x01(\x0b\x32,.Byteplus.Vod.Models.Business.PartUploadInfo\x12[\n\rPutUrlHeaders\x18\x04 \x03(\x0b\x32\x44.Byteplus.Vod.Models.Business.VpcTosUploadAddress.PutUrlHeadersEntry\x12\x19\n\x11QuickCompleteMode\x18\x05 \x01(\t\x1a\x34\n\x12PutUrlHeadersEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12\r\n\x05value\x18\x02 \x01(\t:\x02\x38\x01\"\xed\x01\n\x0ePartUploadInfo\x12\x10\n\x08PartSize\x18\x01 \x01(\x03\x12\x13\n\x0bPartPutUrls\x18\x02 \x03(\t\x12\x17\n\x0f\x43ompletePartUrl\x18\x03 \x01(\t\x12`\n\x12\x43ompleteUrlHeaders\x18\x04 \x03(\x0b\x32\x44.Byteplus.Vod.Models.Business.PartUploadInfo.CompleteUrlHeadersEntry\x1a\x39\n\x17\x43ompleteUrlHeadersEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12\r\n\x05value\x18\x02 \x01(\t:\x02\x38\x01*:\n\x10StorageClassType\x12\x0b\n\x07\x44\x65\x66\x61ult\x10\x00\x12\x0c\n\x08Standard\x10\x01\x12\x0b\n\x07\x41rchive\x10\x02\x42\xd9\x01\n\'com.byteplus.service.vod.model.businessB\tVodUploadP\x01ZGgithub.com/byteplus-sdk/byteplus-sdk-golang/service/vod/models/business\xa0\x01\x01\xd8\x01\x01\xc2\x02\x00\xca\x02$Byteplus\\Service\\Vod\\Models\\Business\xe2\x02\'Byteplus\\Service\\Vod\\Models\\GPBMetadatab\x06proto3')
 
 _STORAGECLASSTYPE = DESCRIPTOR.enum_types_by_name['StorageClassType']
 StorageClassType = enum_type_wrapper.EnumTypeWrapper(_STORAGECLASSTYPE)
@@ -56,6 +56,10 @@ _FLUSHUPLOADRESULT = DESCRIPTOR.message_types_by_name['FlushUploadResult']
 _APPLYRESPONSE = DESCRIPTOR.message_types_by_name['ApplyResponse']
 _VODPARSEUPLOADMANIFESTDATA = DESCRIPTOR.message_types_by_name['VodParseUploadManifestData']
 _VODPARSEUPLOADMANIFESTRESULT = DESCRIPTOR.message_types_by_name['VodParseUploadManifestResult']
+_VPCTOSUPLOADADDRESS = DESCRIPTOR.message_types_by_name['VpcTosUploadAddress']
+_VPCTOSUPLOADADDRESS_PUTURLHEADERSENTRY = _VPCTOSUPLOADADDRESS.nested_types_by_name['PutUrlHeadersEntry']
+_PARTUPLOADINFO = DESCRIPTOR.message_types_by_name['PartUploadInfo']
+_PARTUPLOADINFO_COMPLETEURLHEADERSENTRY = _PARTUPLOADINFO.nested_types_by_name['CompleteUrlHeadersEntry']
 VodUrlUploadURLSet = _reflection.GeneratedProtocolMessageType('VodUrlUploadURLSet', (_message.Message,), {
   'DESCRIPTOR' : _VODURLUPLOADURLSET,
   '__module__' : 'byteplus.vod.business.vod_upload_pb2'
@@ -273,12 +277,46 @@ VodParseUploadManifestResult = _reflection.GeneratedProtocolMessageType('VodPars
   })
 _sym_db.RegisterMessage(VodParseUploadManifestResult)
 
+VpcTosUploadAddress = _reflection.GeneratedProtocolMessageType('VpcTosUploadAddress', (_message.Message,), {
+
+  'PutUrlHeadersEntry' : _reflection.GeneratedProtocolMessageType('PutUrlHeadersEntry', (_message.Message,), {
+    'DESCRIPTOR' : _VPCTOSUPLOADADDRESS_PUTURLHEADERSENTRY,
+    '__module__' : 'byteplus.vod.business.vod_upload_pb2'
+    # @@protoc_insertion_point(class_scope:Byteplus.Vod.Models.Business.VpcTosUploadAddress.PutUrlHeadersEntry)
+    })
+  ,
+  'DESCRIPTOR' : _VPCTOSUPLOADADDRESS,
+  '__module__' : 'byteplus.vod.business.vod_upload_pb2'
+  # @@protoc_insertion_point(class_scope:Byteplus.Vod.Models.Business.VpcTosUploadAddress)
+  })
+_sym_db.RegisterMessage(VpcTosUploadAddress)
+_sym_db.RegisterMessage(VpcTosUploadAddress.PutUrlHeadersEntry)
+
+PartUploadInfo = _reflection.GeneratedProtocolMessageType('PartUploadInfo', (_message.Message,), {
+
+  'CompleteUrlHeadersEntry' : _reflection.GeneratedProtocolMessageType('CompleteUrlHeadersEntry', (_message.Message,), {
+    'DESCRIPTOR' : _PARTUPLOADINFO_COMPLETEURLHEADERSENTRY,
+    '__module__' : 'byteplus.vod.business.vod_upload_pb2'
+    # @@protoc_insertion_point(class_scope:Byteplus.Vod.Models.Business.PartUploadInfo.CompleteUrlHeadersEntry)
+    })
+  ,
+  'DESCRIPTOR' : _PARTUPLOADINFO,
+  '__module__' : 'byteplus.vod.business.vod_upload_pb2'
+  # @@protoc_insertion_point(class_scope:Byteplus.Vod.Models.Business.PartUploadInfo)
+  })
+_sym_db.RegisterMessage(PartUploadInfo)
+_sym_db.RegisterMessage(PartUploadInfo.CompleteUrlHeadersEntry)
+
 if _descriptor._USE_C_DESCRIPTORS == False:
 
   DESCRIPTOR._options = None
   DESCRIPTOR._serialized_options = b'\n\'com.byteplus.service.vod.model.businessB\tVodUploadP\001ZGgithub.com/byteplus-sdk/byteplus-sdk-golang/service/vod/models/business\240\001\001\330\001\001\302\002\000\312\002$Byteplus\\Service\\Vod\\Models\\Business\342\002\'Byteplus\\Service\\Vod\\Models\\GPBMetadata'
-  _STORAGECLASSTYPE._serialized_start=4511
-  _STORAGECLASSTYPE._serialized_end=4569
+  _VPCTOSUPLOADADDRESS_PUTURLHEADERSENTRY._options = None
+  _VPCTOSUPLOADADDRESS_PUTURLHEADERSENTRY._serialized_options = b'8\001'
+  _PARTUPLOADINFO_COMPLETEURLHEADERSENTRY._options = None
+  _PARTUPLOADINFO_COMPLETEURLHEADERSENTRY._serialized_options = b'8\001'
+  _STORAGECLASSTYPE._serialized_start=5282
+  _STORAGECLASSTYPE._serialized_end=5340
   _VODURLUPLOADURLSET._serialized_start=113
   _VODURLUPLOADURLSET._serialized_end=481
   _VODURLRESPONSEDATA._serialized_start=483
@@ -292,53 +330,61 @@ if _descriptor._USE_C_DESCRIPTORS == False:
   _VODCOMMITDATA._serialized_start=801
   _VODCOMMITDATA._serialized_end=893
   _VODCOMMITUPLOADINFORESPONSEDATA._serialized_start=896
-  _VODCOMMITUPLOADINFORESPONSEDATA._serialized_end=1061
-  _VODURLSET._serialized_start=1064
-  _VODURLSET._serialized_end=1281
-  _VODAPPLYUPLOADINFORESULT._serialized_start=1283
-  _VODAPPLYUPLOADINFORESULT._serialized_end=1377
-  _VODAPPLYUPLOADINFODATA._serialized_start=1379
-  _VODAPPLYUPLOADINFODATA._serialized_end=1474
-  _VODUPLOADADDRESS._serialized_start=1477
-  _VODUPLOADADDRESS._serialized_end=1667
-  _VODSTOREINFO._serialized_start=1669
-  _VODSTOREINFO._serialized_end=1715
-  _VODHEADERPAIR._serialized_start=1717
-  _VODHEADERPAIR._serialized_end=1760
-  _VODCOMMITUPLOADINFORESULT._serialized_start=1762
-  _VODCOMMITUPLOADINFORESULT._serialized_end=1858
-  _VODCOMMITUPLOADINFODATA._serialized_start=1861
-  _VODCOMMITUPLOADINFODATA._serialized_end=1996
-  _VODUPLOADFUNCTIONINPUT._serialized_start=1999
-  _VODUPLOADFUNCTIONINPUT._serialized_end=2348
-  _VODUPLOADFUNCTION._serialized_start=2350
-  _VODUPLOADFUNCTION._serialized_end=2452
-  _COMMITUPLOADINFOPARAM._serialized_start=2455
-  _COMMITUPLOADINFOPARAM._serialized_end=2653
-  _COMMITREQUESTBODYJSON._serialized_start=2656
-  _COMMITREQUESTBODYJSON._serialized_end=2805
-  _APPLYUPLOADINFOPARAM._serialized_start=2808
-  _APPLYUPLOADINFOPARAM._serialized_end=3070
-  _COMMITRESPONSE._serialized_start=3073
-  _COMMITRESPONSE._serialized_end=3221
-  _VODUPLOADOPTIONINFO._serialized_start=3223
-  _VODUPLOADOPTIONINFO._serialized_end=3285
-  _VODUPLOADCALLBACKDATA._serialized_start=3288
-  _VODUPLOADCALLBACKDATA._serialized_end=3564
-  _CALLBACKRESPONSE._serialized_start=3567
-  _CALLBACKRESPONSE._serialized_end=3726
-  _STOREINFO._serialized_start=3728
-  _STOREINFO._serialized_end=3771
-  _HEADERPAIR._serialized_start=3773
-  _HEADERPAIR._serialized_end=3813
-  _UPLOADADDRESS._serialized_start=3816
-  _UPLOADADDRESS._serialized_end=3997
-  _FLUSHUPLOADRESULT._serialized_start=4000
-  _FLUSHUPLOADRESULT._serialized_end=4172
-  _APPLYRESPONSE._serialized_start=4175
-  _APPLYRESPONSE._serialized_end=4352
-  _VODPARSEUPLOADMANIFESTDATA._serialized_start=4354
-  _VODPARSEUPLOADMANIFESTDATA._serialized_end=4405
-  _VODPARSEUPLOADMANIFESTRESULT._serialized_start=4407
-  _VODPARSEUPLOADMANIFESTRESULT._serialized_end=4509
+  _VODCOMMITUPLOADINFORESPONSEDATA._serialized_end=1074
+  _VODURLSET._serialized_start=1077
+  _VODURLSET._serialized_end=1294
+  _VODAPPLYUPLOADINFORESULT._serialized_start=1296
+  _VODAPPLYUPLOADINFORESULT._serialized_end=1390
+  _VODAPPLYUPLOADINFODATA._serialized_start=1393
+  _VODAPPLYUPLOADINFODATA._serialized_end=1568
+  _VODUPLOADADDRESS._serialized_start=1571
+  _VODUPLOADADDRESS._serialized_end=1761
+  _VODSTOREINFO._serialized_start=1763
+  _VODSTOREINFO._serialized_end=1809
+  _VODHEADERPAIR._serialized_start=1811
+  _VODHEADERPAIR._serialized_end=1854
+  _VODCOMMITUPLOADINFORESULT._serialized_start=1856
+  _VODCOMMITUPLOADINFORESULT._serialized_end=1952
+  _VODCOMMITUPLOADINFODATA._serialized_start=1955
+  _VODCOMMITUPLOADINFODATA._serialized_end=2103
+  _VODUPLOADFUNCTIONINPUT._serialized_start=2106
+  _VODUPLOADFUNCTIONINPUT._serialized_end=2455
+  _VODUPLOADFUNCTION._serialized_start=2457
+  _VODUPLOADFUNCTION._serialized_end=2559
+  _COMMITUPLOADINFOPARAM._serialized_start=2562
+  _COMMITUPLOADINFOPARAM._serialized_end=2760
+  _COMMITREQUESTBODYJSON._serialized_start=2763
+  _COMMITREQUESTBODYJSON._serialized_end=2912
+  _APPLYUPLOADINFOPARAM._serialized_start=2915
+  _APPLYUPLOADINFOPARAM._serialized_end=3204
+  _COMMITRESPONSE._serialized_start=3207
+  _COMMITRESPONSE._serialized_end=3368
+  _VODUPLOADOPTIONINFO._serialized_start=3370
+  _VODUPLOADOPTIONINFO._serialized_end=3432
+  _VODUPLOADCALLBACKDATA._serialized_start=3435
+  _VODUPLOADCALLBACKDATA._serialized_end=3711
+  _CALLBACKRESPONSE._serialized_start=3714
+  _CALLBACKRESPONSE._serialized_end=3873
+  _STOREINFO._serialized_start=3875
+  _STOREINFO._serialized_end=3918
+  _HEADERPAIR._serialized_start=3920
+  _HEADERPAIR._serialized_end=3960
+  _UPLOADADDRESS._serialized_start=3963
+  _UPLOADADDRESS._serialized_end=4144
+  _FLUSHUPLOADRESULT._serialized_start=4147
+  _FLUSHUPLOADRESULT._serialized_end=4319
+  _APPLYRESPONSE._serialized_start=4322
+  _APPLYRESPONSE._serialized_end=4579
+  _VODPARSEUPLOADMANIFESTDATA._serialized_start=4581
+  _VODPARSEUPLOADMANIFESTDATA._serialized_end=4632
+  _VODPARSEUPLOADMANIFESTRESULT._serialized_start=4634
+  _VODPARSEUPLOADMANIFESTRESULT._serialized_end=4736
+  _VPCTOSUPLOADADDRESS._serialized_start=4739
+  _VPCTOSUPLOADADDRESS._serialized_end=5040
+  _VPCTOSUPLOADADDRESS_PUTURLHEADERSENTRY._serialized_start=4988
+  _VPCTOSUPLOADADDRESS_PUTURLHEADERSENTRY._serialized_end=5040
+  _PARTUPLOADINFO._serialized_start=5043
+  _PARTUPLOADINFO._serialized_end=5280
+  _PARTUPLOADINFO_COMPLETEURLHEADERSENTRY._serialized_start=5223
+  _PARTUPLOADINFO_COMPLETEURLHEADERSENTRY._serialized_end=5280
 # @@protoc_insertion_point(module_scope)

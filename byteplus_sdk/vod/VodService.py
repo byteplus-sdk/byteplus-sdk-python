@@ -15,6 +15,7 @@ import datetime
 import byteplus_sdk.vod
 from byteplus_sdk.const.Const import FILE_TYPE_OBJECT
 from byteplus_sdk.util.Util import Util
+from byteplus_sdk.vod.helper.FileSectionReader import FileSectionReader
 from byteplus_sdk.vod.models.request.request_vod_pb2 import *
 from byteplus_sdk.vod.models.response.response_vod_pb2 import *
 
@@ -190,7 +191,7 @@ class VodService(VodServiceConfig):
 
         oid, session_key, avg_speed = self.upload_tob(request.SpaceName, request.FilePath, "", request.FileName,
                                                       request.FileExtension, request.StorageClass, 
-                                                      request.UploadHostPrefer)
+                                                      request.UploadHostPrefer, request.ClientNetWorkMode)
         req = VodCommitUploadInfoRequest()
         req.SpaceName = request.SpaceName
         req.SessionKey = session_key
@@ -272,6 +273,7 @@ class VodService(VodServiceConfig):
                         file_ext,
                         request.StorageClass,
                         request.UploadHostPrefer,
+                        request.ClientNetWorkMode,
                     )
                     break
                 except Exception as e:
@@ -317,7 +319,7 @@ class VodService(VodServiceConfig):
         else:
             return Parse(res, VodParseUploadManifestResponse(), True)
 
-    def upload_tob(self, space_name, file_path, file_type, file_name, file_extension, storage_class, upload_host_prefer):
+    def upload_tob(self, space_name, file_path, file_type, file_name, file_extension, storage_class, upload_host_prefer, client_network_mode=""):
         if not os.path.isfile(file_path):
             raise Exception("no such file on file path")
         apply_req = VodApplyUploadInfoRequest()
@@ -327,10 +329,25 @@ class VodService(VodServiceConfig):
         apply_req.FileExtension = file_extension
         apply_req.StorageClass = storage_class
         apply_req.UploadHostPrefer = upload_host_prefer
+        apply_req.ClientNetWorkMode = client_network_mode
+        apply_req.FileSize = os.path.getsize(file_path)
         resp = self.apply_upload_info(apply_req)
         if resp.ResponseMetadata.Error.Code != '':
             print(resp.ResponseMetadata.RequestId)
             raise Exception(resp.ResponseMetadata.Error)
+        vpc_upload_address = resp.Result.Data.VpcTosUploadAddress
+        if vpc_upload_address:
+            upload_address = resp.Result.Data.UploadAddress
+            oid = upload_address.StoreInfos[0].StoreUri
+            session_key = upload_address.SessionKey
+
+            start = time.time()
+            if vpc_upload_address.UploadMode != "":
+                self.vpc_upload(vpc_upload_address, file_path, os.path.getsize(file_path))
+                cost = (time.time() - start) * 1000
+                avg_speed = float(os.path.getsize(file_path)) / float(cost)
+                return oid, session_key, avg_speed
+
         upload_address = resp.Result.Data.UploadAddress
         oid = upload_address.StoreInfos[0].StoreUri
         session_key = upload_address.SessionKey
@@ -346,6 +363,76 @@ class VodService(VodServiceConfig):
         file_size = os.path.getsize(file_path)
         avg_speed = float(file_size) / float(cost)
         return oid, session_key, avg_speed
+
+    def vpc_upload(self, vpc_upload_address, file_path, file_size):
+        if vpc_upload_address.QuickCompleteMode == "enable":
+            return
+
+        if vpc_upload_address.UploadMode == "direct":
+            self.vpc_put(vpc_upload_address, file_path)
+        elif vpc_upload_address.UploadMode == "part":
+            self.vpc_part_upload(vpc_upload_address.PartUploadInfo, file_path, file_size)
+
+    def vpc_put(self, vpc_upload_address, file_path):
+        put_url = vpc_upload_address.PutUrl
+        put_headers = vpc_upload_address.PutUrlHeaders
+        with open(file_path, 'rb') as f:
+            resp = self.session.put(put_url, headers=put_headers, data=f)
+            if resp.status_code != 200:
+                log_id = resp.headers.get("x-tos-request-id", "")
+                raise Exception("vpc put error, logId: {}".format(log_id))
+
+    def vpc_part_put(self, put_url, content):
+        resp = self.session.put(put_url, data=content)
+        if resp.status_code != 200:
+            log_id = resp.headers.get("x-tos-request-id", "")
+            raise Exception("vpc part put error, logId: {}".format(log_id))
+
+        etag = resp.headers.get("ETag", "")
+        return etag
+
+    def vpc_post(self, post_url, data, headers):
+        resp = self.session.post(post_url, data=data, headers=headers)
+        if resp.status_code != 200:
+            log_id = resp.headers.get("x-tos-request-id", "")
+            raise Exception("vpc post error, logId: {}".format(log_id))
+
+    def vpc_part_upload(self, part_upload_info, file_path, file_size):
+        chunk_size = part_upload_info.PartSize
+        total_num = file_size // chunk_size
+        if file_size % chunk_size == 0:
+            total_num -= 1
+        if len(part_upload_info.PartPutUrls) != total_num + 1:
+            raise Exception("mismatch part upload")
+
+        offset = 0
+        etag_list = []
+        with open(file_path, 'rb') as f:
+            for i in range(0, total_num):
+                put_url = part_upload_info.PartPutUrls[i]
+                sr = FileSectionReader(f, chunk_size, init_offset=offset, can_reset=True)
+                etag = self.vpc_part_put(put_url, sr)
+                etag_list.append(etag)
+                offset += chunk_size
+
+            last_chunk_size = file_size - offset
+            put_url = part_upload_info.PartPutUrls[total_num]
+            sr = FileSectionReader(f, last_chunk_size, init_offset=offset, can_reset=True)
+            etag = self.vpc_part_put(put_url, sr)
+            etag_list.append(etag)
+
+        post_data = self.vpc_generate_body(etag_list)
+        self.vpc_post(part_upload_info.CompletePartUrl, post_data, part_upload_info.CompleteUrlHeaders)
+
+    def vpc_generate_body(self, etag_list):
+        if len(etag_list) == 0:
+            raise Exception('etag list empty')
+        s = []
+        for i in range(len(etag_list)):
+            s.append("{" + '"PartNumber": {}, "ETag": {}'.format(i + 1, etag_list[i]) + "}")
+        comma = ','
+
+        return '{"Parts":[' + comma.join(s) + ']}'
 
     @retry(tries=3, delay=1, backoff=2)
     def direct_upload(self, host, oid, auth, file_path, storage_class):
@@ -476,7 +563,7 @@ class VodService(VodServiceConfig):
     def upload_material(self, request):
         oid, session_key, avg_speed = self.upload_tob(request.SpaceName, request.FilePath, request.FileType,
                                                       request.FileName, request.FileExtension, 0, 
-                                                      request.UploadHostPrefer)
+                                                      request.UploadHostPrefer, request.ClientNetWorkMode)
 
         req = VodCommitUploadInfoRequest()
         req.SpaceName = request.SpaceName
